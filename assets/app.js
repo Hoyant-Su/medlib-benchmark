@@ -143,7 +143,6 @@
     box.innerHTML =
       `<div class="zip-file-meta">` +
       `<span><strong>${escapeHtml(currentZipState.filename)}</strong> · ${escapeHtml(formatBytes(currentZipState.size_bytes))} · ${currentZipState.entries.length} entries</span>` +
-      `<span>SHA-256: <code>${escapeHtml(currentZipState.sha256.slice(0, 16))}...</code></span>` +
       `</div>` +
       `<div class="zip-checklist">${tags}</div>`;
   }

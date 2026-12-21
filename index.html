@@ -137,7 +137,7 @@
     <section id="submit" class="section">
       <h2>Private Case Submission</h2>
       <p class="section-intro">
-        Complete the metadata below and upload your case archive. Files are checked locally in your browser and routed directly to our isolated private storage.
+        Complete the metadata below and upload your case archive directly to our private storage.
       </p>
 
       <form id="submission-form" class="sub-form" novalidate>
@@ -253,8 +253,8 @@
           <div id="zip-dropzone" class="upload-dropzone">
             <input type="file" id="f-zip" accept=".zip,application/zip" required />
             <div class="dropzone-prompt">
-              <strong>Choose a <code>.zip</code> archive</strong> or drag and drop it here.
-              <span class="field-hint">Maximum size 25 MB. Archive structure and SHA-256 checksum are verified locally in your browser before submission.</span>
+              <strong>Select a <code>.zip</code> archive</strong> or drag and drop it here.
+              <span class="field-hint">Up to 25 MB.</span>
             </div>
           </div>
           <div id="zip-inspect" class="zip-inspect" aria-live="polite"></div>
@@ -289,6 +289,6 @@
   </footer>
 
   <script src="assets/config.js?v=6"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/app.js?v=7"></script>
 </body>
 </html>
