@@ -1,14 +1,14 @@
-# MedLib Open Benchmark — Beyond Black-Box Reasoning: Verifiable Biomedical Protocols & Fact Auditing
+# MedLib Open Benchmark
 
-Public call portal and client-side OOD overlap checker for **MedLib Open Benchmark**:
+Public call portal and local OOD overlap checker for **MedLib Open Benchmark**:
 https://hoyant-su.github.io/medlib-benchmark/
 
-## Strict Anti-Contamination Notice
+## Private Intake Policy
 
 **Do NOT submit benchmark questions, cases, or answers via GitHub Issues or Pull Requests.**
-All submissions are routed exclusively to our access-controlled private intake vault (`Hoyant-Su/medlib-benchmark-submissions-private`) to prevent public leakage and LLM pretraining contamination.
+All submissions go exclusively to our private intake vault (`Hoyant-Su/medlib-benchmark-submissions-private`) to avoid public leakage and training contamination.
 
-- **Core focus**: Moving beyond probabilistic black-box CoT reasoning toward machine-checkable logical deduction, factual evidence auditing under partial observability, multi-protocol constraint composition, and non-monotonic revision (not VLM visual/video perception).
-- **Target contributors**: AI4Science, Biomedical Engineering (BME / BioNLP / MedAI), and AI verification/systems researchers.
+- **Core focus**: Moving beyond probabilistic reasoning toward verifiable logical deduction, factual auditing under missing evidence, protocol composition, and belief revision under real biomedical constraints (not vision, VLM, or video perception tasks).
+- **Target contributors**: AI4Science, biomedical engineering, BioNLP, and AI verification researchers.
 - **Co-authorship**: At least **3 explicitly accepted and retained cases** earn co-authorship on the benchmark paper.
-- **Weekly dynamic screening**: All provisional and submitted cases undergo weekly quality review; low-quality, ambiguous, redundant, or overly easy samples are dynamically pruned.
+- **Weekly dynamic screening**: All submitted and provisional cases go through weekly quality review; low quality, ambiguous, redundant, or overly easy samples are dynamically pruned.
