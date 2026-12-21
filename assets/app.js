@@ -65,7 +65,7 @@
     return entries;
   }
 
-  function evaluateArchive(entries, provenanceType) {
+  function evaluateArchive(entries, originType) {
     const lower = entries.map((e) => e.toLowerCase());
     const hasFile = (suffix) => lower.some((e) => e === suffix || e.endsWith(`/${suffix}`));
     const hasDir = (dirName) => lower.some((e) => e.startsWith(`${dirName}/`) || e.includes(`/${dirName}/`));
@@ -73,15 +73,15 @@
     const checks = [
       { label: "metadata.json", ok: hasFile("metadata.json"), required: true },
       { label: "prompt.md", ok: hasFile("prompt.md"), required: true },
-      { label: "ground_truth.json", ok: hasFile("ground_truth.json"), required: true },
+      { label: "solution.json", ok: hasFile("solution.json"), required: true },
       { label: "verifier/verify.py", ok: hasFile("verifier/verify.py"), required: true },
       { label: "sources/", ok: hasDir("sources"), required: true },
     ];
 
-    if (provenanceType === "secondary_open_source") {
+    if (originType === "secondary_open_source") {
       checks.push({
-        label: "provenance/original_item.json",
-        ok: hasFile("provenance/original_item.json"),
+        label: "origin/original_item.json",
+        ok: hasFile("origin/original_item.json"),
         required: true,
       });
     }
@@ -132,8 +132,8 @@
       return;
     }
 
-    const provenanceType = document.getElementById("f-origin").value.trim();
-    const checks = evaluateArchive(currentZipState.entries, provenanceType);
+    const originType = document.getElementById("f-origin").value.trim();
+    const checks = evaluateArchive(currentZipState.entries, originType);
     const missing = checks.filter((c) => c.required && !c.ok);
     const tags = checks
       .map((c) => `<span class="${c.ok ? "zip-tag-ok" : "zip-tag-miss"}">${c.ok ? "OK" : "MISSING"}: ${escapeHtml(c.label)}</span>`)
@@ -164,8 +164,8 @@
         domain: document.getElementById("f-domain").value.trim(),
         category: document.getElementById("f-category").value.trim(),
         entities_and_ncts: document.getElementById("f-entities").value.trim(),
-        provenance_type: document.getElementById("f-origin").value.trim(),
-        provenance_detail: document.getElementById("f-origin-detail").value.trim(),
+        origin_type: document.getElementById("f-origin").value.trim(),
+        origin_detail: document.getElementById("f-origin-detail").value.trim(),
       },
       archive: currentZipState && !currentZipState.error ? {
         filename: currentZipState.filename,
@@ -190,15 +190,15 @@
     if (!m.case_metadata.domain) errs.push("Domain / specialty is required.");
     if (!m.case_metadata.category) errs.push("Clinical area is required.");
     if (!m.case_metadata.entities_and_ncts) errs.push("Key drugs, entities, or protocol IDs are required.");
-    if (!m.case_metadata.provenance_type) errs.push("Case provenance / origin is required.");
-    if (!m.case_metadata.provenance_detail) errs.push("Origin details are required.");
+    if (!m.case_metadata.origin_type) errs.push("Case origin is required.");
+    if (!m.case_metadata.origin_detail) errs.push("Origin details are required.");
 
     if (!currentZipState) {
       errs.push("Please upload a .zip case package.");
     } else if (currentZipState.error) {
       errs.push(currentZipState.error);
     } else {
-      const checks = evaluateArchive(currentZipState.entries, m.case_metadata.provenance_type);
+      const checks = evaluateArchive(currentZipState.entries, m.case_metadata.origin_type);
       const missing = checks.filter((c) => c.required && !c.ok).map((c) => c.label);
       if (missing.length) {
         errs.push(`ZIP archive is missing required paths: ${missing.join(", ")}.`);
@@ -327,7 +327,7 @@
         } else {
           downloadManifest(manifest);
           const manifestFile = `${manifest.submission_id.toLowerCase()}_manifest.json`;
-          const mailto = `mailto:${encodeURIComponent(cfg.PRIVATE_INTAKE_EMAIL || "hysu24@m.fudan.edu.cn")}?subject=${encodeURIComponent(`[MedLib Private Submission] ${manifest.submission_id}`)}&body=${encodeURIComponent(`Hi MedLib Team,\n\nAttached are my validated submission manifest (${manifestFile}) and case archive (${currentZipState.filename}, SHA-256: ${currentZipState.sha256}).\n\nContributor: ${manifest.contributor.name} (${manifest.contributor.affiliation})\nProfile: ${manifest.contributor.profile}\nDomain: ${manifest.case_metadata.domain}\nProvenance: ${manifest.case_metadata.provenance_type}\n`)}`;
+          const mailto = `mailto:${encodeURIComponent(cfg.PRIVATE_INTAKE_EMAIL || "hysu24@m.fudan.edu.cn")}?subject=${encodeURIComponent(`[MedLib Private Submission] ${manifest.submission_id}`)}&body=${encodeURIComponent(`Hi MedLib Team,\n\nAttached are my validated submission manifest (${manifestFile}) and case archive (${currentZipState.filename}, SHA-256: ${currentZipState.sha256}).\n\nContributor: ${manifest.contributor.name} (${manifest.contributor.affiliation})\nProfile: ${manifest.contributor.profile}\nDomain: ${manifest.case_metadata.domain}\nOrigin: ${manifest.case_metadata.origin_type}\n`)}`;
           const extraBtn = cfg.PRIVATE_FORM_FALLBACK_URL
             ? ` or upload directly via our <a href="${escapeHtml(cfg.PRIVATE_FORM_FALLBACK_URL)}" target="_blank" rel="noopener">Private Upload Form</a>`
             : "";

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MedLib Open Benchmark</title>
   <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute hard medical and biomedical cases with complete verifiers beyond existing AI paradigms." />
-  <link rel="stylesheet" href="assets/style.css?v=5" />
+  <link rel="stylesheet" href="assets/style.css?v=6" />
 </head>
 <body>
   <header class="site-header">
@@ -33,9 +33,9 @@
         sets the standard for the next generation of medical AI.
       </p>
       <div class="privacy-notice">
-        <strong>Private Benchmark Vault:</strong>
-        All submitted cases go directly into an isolated private dataset vault to preserve clean evaluation
-        integrity across future model generations.
+        <strong>Private Benchmark Storage:</strong>
+        All submitted cases go directly into an isolated private dataset repository to keep evaluation clean
+        across future model generations.
       </div>
       <div class="hero-actions">
         <a href="#submit" class="btn btn-primary">Submit a Case Privately</a>
@@ -46,7 +46,7 @@
     <section id="scope" class="section">
       <h2>What Makes a Benchmark Case</h2>
       <p class="section-intro">
-        We invite original, high rigor medical and biomedical cases paired with a <strong>complete verifier</strong>
+        We invite original, challenging medical and biomedical cases paired with a <strong>complete verifier</strong>
         that move clinical AI beyond existing paradigms.
       </p>
 
@@ -54,22 +54,22 @@
         <div class="card">
           <h3>1. Hard Real Problems</h3>
           <p>
-            Complex clinical and biomedical cases grounded in authoritative public literature, guidelines, drug labels,
-            or clinical protocols where frontier models fail on genuine clinical logic and evidence synthesis.
+            Complex clinical and biomedical cases built from public literature, clinical guidelines, drug labels,
+            or trial protocols where current leading models fail on real clinical logic and evidence checking.
           </p>
         </div>
         <div class="card">
           <h3>2. Complete Verifiers</h3>
           <p>
-            Every case includes an explicit, deterministic verifier that unambiguously certifies whether any candidate
-            output truly solved the task, replacing vague grading with objective verification.
+            Every case includes an explicit, executable verifier that clearly checks whether a candidate output
+            solved the task, replacing subjective grading with objective verification.
           </p>
         </div>
         <div class="card">
           <h3>3. True Global Diversity</h3>
           <p>
-            Fresh scenarios across specialties contributed by independent researchers worldwide, audited privately for
-            novelty and curated through weekly dynamic quality screening.
+            Fresh cases across medical specialties contributed by independent researchers worldwide, checked privately
+            for novelty and maintained through weekly dynamic quality screening.
           </p>
         </div>
       </div>
@@ -77,26 +77,26 @@
       <div class="criteria-box">
         <h3>Submission Standards</h3>
         <ul class="clean-list">
-          <li><strong>Authoritative public grounding:</strong> Every ground truth outcome follows uniquely from explicit public clinical documents, guidelines, protocols, or peer reviewed literature.</li>
-          <li><strong>Complete verifier included:</strong> Every submission provides a complete verifier (executable Python code, formal rule checks, or exact deterministic checking logic) that certifies correctness.</li>
-          <li><strong>Frontier clinical rigor:</strong> Cases challenge current frontier models on deep clinical deduction, evidence completeness, quantitative bounds, and dynamic protocol compliance.</li>
-          <li><strong>Original unseen cases:</strong> Submissions introduce original clinical scenarios and protocols; our private review pipeline automatically screens for duplication and dataset overlap.</li>
-          <li><strong>Clean de-identified data:</strong> Cases rely exclusively on public literature, open de-identified resources, or synthetic clinical vignettes free of patient privacy data.</li>
+          <li><strong>Public clinical sources:</strong> Every reference solution follows directly from explicit public clinical documents, guidelines, protocols, or peer reviewed literature.</li>
+          <li><strong>Complete verifier included:</strong> Every submission provides an automated verifier (executable Python code, formal rule checks, or exact checking logic) that confirms correctness.</li>
+          <li><strong>Challenging clinical tasks:</strong> Cases test leading models on clinical logic, missing prerequisite checks, numerical calculations, and protocol compliance.</li>
+          <li><strong>Original unseen cases:</strong> Submissions introduce original clinical cases and protocols; our private review pipeline automatically screens for duplication and dataset overlap.</li>
+          <li><strong>Clean anonymized data:</strong> Cases rely exclusively on public literature, open anonymized resources, or synthetic clinical cases free of patient privacy data.</li>
         </ul>
       </div>
 
       <details class="example-drawer">
-        <summary>Illustrative Case Structure (For Reference Only)</summary>
+        <summary>Example Case Structure</summary>
         <div class="drawer-body">
           <div class="example-col">
-            <span class="badge badge-pass">Target Case Profile</span>
-            <p><strong>Scenario:</strong> A rich de-identified clinical case with raw quantitative measurements, dates, active or proposed clinical actions, and attached authoritative protocol or drug label excerpts.</p>
-            <p><strong>Verification:</strong> Solving the case requires integrating multiple clinical constraints, checking temporal and quantitative bounds, and identifying exact missing prerequisite evidence, certified by an explicit deterministic verifier.</p>
+            <span class="badge badge-pass">Target Case</span>
+            <p><strong>Case:</strong> A detailed anonymized clinical case with raw numerical measurements, dates, active or proposed clinical actions, and attached protocol or drug label excerpts.</p>
+            <p><strong>Verification:</strong> Solving the case requires checking multiple clinical rules, verifying date and numerical bounds, and identifying exact missing clinical data, checked by an executable verifier.</p>
           </div>
           <div class="example-col">
             <span class="badge badge-reject">Pruned During Screening</span>
-            <p><strong>Profile:</strong> Routine exam recall questions, subjective open-ended prompts lacking objective governing rules, or entries missing a complete verifier.</p>
-            <p><strong>Screening:</strong> Weekly quality review retains only high rigor, formally verifiable clinical cases.</p>
+            <p><strong>Case:</strong> Routine exam recall questions, subjective open prompts lacking clear reference rules, or entries missing a complete verifier.</p>
+            <p><strong>Screening:</strong> Weekly quality review keeps only challenging, objectively verifiable clinical cases.</p>
           </div>
         </div>
       </details>
@@ -126,7 +126,7 @@
         <h3>Weekly Dynamic Screening</h3>
         <p>
           To maintain quality and avoid redundant or trivial entries, <strong>all submitted and provisional cases go through
-          weekly dynamic screening</strong>. Every week, samples that fail source verification, duplicate existing cases,
+          weekly dynamic screening</strong>. Every week, samples that fail source checks, duplicate existing cases,
           overlap with internal training splits, or turn out too easy for baseline models are <strong>pruned</strong>.
           Contributors receive updates on screening results, and co-authorship is counted strictly on cases that pass review
           and remain in the final benchmark release.
@@ -137,7 +137,7 @@
     <section id="submit" class="section">
       <h2>Private Case Submission</h2>
       <p class="section-intro">
-        Fill out the form below. Your submission is validated locally and routed directly to our isolated private intake vault.
+        Complete the metadata below and upload your case archive. Files are checked locally in your browser and routed directly to our isolated private storage.
       </p>
 
       <form id="submission-form" class="sub-form" novalidate>
@@ -169,7 +169,7 @@
         </fieldset>
 
         <fieldset>
-          <legend>Case Metadata and Provenance</legend>
+          <legend>Case Metadata and Origin</legend>
           <div class="form-row-2">
             <label>
               Domain / Specialty <span class="req">*</span>
@@ -182,7 +182,7 @@
                 <option value="diagnosis">Clinical Diagnosis and Evidence Gathering</option>
                 <option value="therapeutics_safety">Therapeutics, Dosing and Safety Protocols</option>
                 <option value="clinical_trials">Clinical Trials and Protocol Eligibility</option>
-                <option value="longitudinal_care">Longitudinal Care and Trajectory Revision</option>
+                <option value="longitudinal_care">Longitudinal Patient Management</option>
                 <option value="other_verifiable">Other Verifiable Clinical Case</option>
               </select>
             </label>
@@ -195,9 +195,9 @@
 
           <div class="form-row-2">
             <label>
-              Case Provenance / Origin <span class="req">*</span>
+              Case Origin <span class="req">*</span>
               <select id="f-origin" required>
-                <option value="">Select case provenance...</option>
+                <option value="">Select case origin...</option>
                 <option value="private_original">Private / Original Authoring</option>
                 <option value="public_protocol_literature">Public Clinical Guideline / FDA Label / Literature</option>
                 <option value="secondary_open_source">Secondary Reconstruction from an Open Source Dataset</option>
@@ -210,7 +210,7 @@
             </label>
           </div>
           <p class="origin-note">
-            <strong>Provenance Requirement:</strong> Please explicitly declare the origin of every submission, whether private authoring, public clinical literature, or secondary reconstruction. Whenever a case is reconstructed from an open source dataset, include the source dataset name, URL, and unmodified original item inside <code>provenance/original_item.json</code>. Only original cases and substantive reconstructions are accepted; unmodified raw items from open source datasets are excluded during screening.
+            <strong>Origin Disclosure:</strong> Please explicitly specify the origin of every submission, whether private authoring, public clinical literature, or secondary reconstruction. Whenever a case is reconstructed from an open source dataset, include the source dataset name, URL, and unmodified original item inside <code>origin/original_item.json</code>. Only original cases and meaningful reconstructions are accepted; unmodified raw items from open source datasets are excluded during screening.
           </p>
         </fieldset>
 
@@ -223,26 +223,26 @@
               <a href="assets/medlib_case_template.zip" download="medlib_case_template.zip" class="btn btn-secondary btn-sm">Download Starter Template (.zip)</a>
             </div>
             <p class="spec-intro">
-              Submit every case as a single structured <code>.zip</code> archive containing the clinical vignette, reference output, complete executable verifier, and governing source excerpts. Both single case archives and multi case batch archives (<code>case_01/</code>, <code>case_02/</code>, ...) are supported.
+              Submit every case as a structured <code>.zip</code> archive containing the clinical case text, reference solution, complete executable verifier, and public source excerpts. Both single case archives and batch archives (<code>case_01/</code>, <code>case_02/</code>, ...) are supported.
             </p>
             <pre class="tree-pre">case_package.zip
-├── metadata.json                # Case ID, domain, provenance type, and authoritative URLs
-├── prompt.md                    # Complete vignette, quantitative data, dates, and task prompt
-├── ground_truth.json            # Canonical target output and deterministic derivation rationale
+├── metadata.json                # Case ID, domain, origin type, and reference URLs
+├── prompt.md                    # Full case text, numerical data, dates, and task prompt
+├── solution.json                # Reference target output and step by step explanation
 ├── verifier/
-│   ├── verify.py                # Complete offline deterministic verifier (CLI entry point)
-│   ├── sample_prediction.json   # Passing reference prediction for automated verifier audit
+│   ├── verify.py                # Complete offline verifier (CLI entry point)
+│   ├── sample_prediction.json   # Passing reference prediction for automated verifier check
 │   └── requirements.txt         # Pinned Python dependencies (standard library preferred)
-├── sources/                     # Governing public excerpts (guidelines, drug labels, protocols)
-├── provenance/
+├── sources/                     # Public source excerpts (guidelines, drug labels, protocols)
+├── origin/
 │   └── original_item.json       # Required for secondary reconstructions from open source datasets
-└── README.md                    # Exact run command, rationale, and baseline failure notes</pre>
+└── README.md                    # Exact run command, derivation notes, and baseline failures</pre>
 
             <ol class="spec-list">
               <li><strong>Archive Format and Limits:</strong> Standard <code>.zip</code> archive up to 25 MB using UTF-8 text files and clean relative paths.</li>
-              <li><strong>Complete Self Contained Case:</strong> Place the full vignette, raw quantitative measurements, dates, and task specification in <code>prompt.md</code>, paired with governing public excerpts under <code>sources/</code>.</li>
-              <li><strong>Deterministic Offline Verifier Contract:</strong> <code>verifier/verify.py</code> runs strictly offline with zero external API keys, accepts <code>--prediction &lt;file.json&gt;</code> and <code>--ground-truth ground_truth.json</code>, exits with code <code>0</code>, and prints a JSON verdict <code>{"passed": true/false, "score": 0.0..1.0, "details": "..."}</code> to stdout.</li>
-              <li><strong>Provenance Disclosure:</strong> Declare origin inside <code>metadata.json</code>. For any secondary reconstruction from an open source dataset, include the source dataset name, URL, original unmodified item text, and reconstruction summary inside <code>provenance/original_item.json</code>.</li>
+              <li><strong>Complete Case Package:</strong> Place the full clinical case, raw numerical values, dates, and task instructions in <code>prompt.md</code>, paired with relevant public excerpts under <code>sources/</code>.</li>
+              <li><strong>Offline Verifier Interface:</strong> <code>verifier/verify.py</code> runs offline with zero external API keys, accepts <code>--prediction &lt;file.json&gt;</code> and <code>--solution solution.json</code>, exits with code <code>0</code>, and prints a JSON result <code>{"passed": true/false, "score": 0.0..1.0, "details": "..."}</code> to stdout.</li>
+              <li><strong>Origin Disclosure:</strong> Declare case origin inside <code>metadata.json</code>. For any secondary reconstruction from an open source dataset, include the source dataset name, URL, unmodified original item text, and reconstruction summary inside <code>origin/original_item.json</code>.</li>
               <li><strong>Clean Public or Synthetic Data:</strong> Include exclusively public literature, open anonymized resources, or synthetic clinical cases free of patient privacy data.</li>
             </ol>
           </div>
@@ -289,6 +289,6 @@
   </footer>
 
   <script src="assets/config.js"></script>
-  <script src="assets/app.js?v=5"></script>
+  <script src="assets/app.js?v=6"></script>
 </body>
 </html>
