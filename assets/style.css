@@ -193,6 +193,17 @@ h3 {
   color: var(--muted);
 }
 
+.scope-boundary {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 14px 18px;
+  font-size: 14.5px;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

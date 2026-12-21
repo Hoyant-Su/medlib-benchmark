@@ -105,7 +105,6 @@
         domain: document.getElementById("f-domain").value.trim(),
         category: document.getElementById("f-category").value.trim(),
         entities_and_ncts: document.getElementById("f-entities").value.trim(),
-        image_url: document.getElementById("f-image-url").value.trim(),
         vignette: document.getElementById("f-vignette").value.trim(),
         authoritative_sources: document.getElementById("f-sources").value.trim(),
         question_and_ground_truth: document.getElementById("f-answer").value.trim(),
