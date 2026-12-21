@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MedLib Open Benchmark</title>
   <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute hard medical and biomedical cases with complete verifiers beyond existing AI paradigms." />
-  <link rel="stylesheet" href="assets/style.css?v=3" />
+  <link rel="stylesheet" href="assets/style.css?v=4" />
 </head>
 <body>
   <header class="site-header">
@@ -191,6 +191,26 @@
             Key Drugs / Entities / Protocol IDs <span class="req">*</span>
             <input type="text" id="f-entities" required placeholder="Comma separated, e.g. osimertinib, NCT05123456" />
           </label>
+
+          <div class="form-row-2">
+            <label>
+              Case Provenance / Origin <span class="req">*</span>
+              <select id="f-origin" required>
+                <option value="">Select case provenance...</option>
+                <option value="private_original">Private / Original Authoring (synthetic or de-identified)</option>
+                <option value="public_protocol_literature">Public Clinical Guideline / FDA Label / Literature</option>
+                <option value="secondary_open_source">Secondary Reconstruction from an Open Source Dataset</option>
+                <option value="other_origin">Other Origin (specify on the right)</option>
+              </select>
+            </label>
+            <label>
+              Origin Details (Dataset Name + Original Item if Reconstructed) <span class="req">*</span>
+              <input type="text" id="f-origin-detail" required placeholder="e.g. Private original; or Dataset name, URL, and original item ID/text" />
+            </label>
+          </div>
+          <p class="origin-note">
+            <strong>Provenance Requirement:</strong> Please explicitly specify the origin of every submission (private authoring, public guideline, or secondary reconstruction). If a case is reconstructed from an open source dataset, attach the source dataset name and original item below. Only original cases or substantive reconstructions are accepted; unmodified raw items from open source datasets are excluded during screening.
+          </p>
         </fieldset>
 
         <fieldset>
@@ -198,6 +218,11 @@
           <label>
             Case Vignette <span class="req">*</span>
             <textarea id="f-vignette" rows="6" required placeholder="Provide the de-identified clinical or biomedical vignette with raw quantitative measurements, dates, and active or proposed actions."></textarea>
+          </label>
+
+          <label>
+            Original Open Source Item (required if Secondary Reconstruction)
+            <textarea id="f-original-item" rows="3" placeholder="If this case is reconstructed from an open source dataset, paste the source dataset URL/name and the original unmodified question here. Leave blank for private or original cases."></textarea>
           </label>
 
           <label>

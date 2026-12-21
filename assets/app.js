@@ -21,6 +21,9 @@
         domain: document.getElementById("f-domain").value.trim(),
         category: document.getElementById("f-category").value.trim(),
         entities_and_ncts: document.getElementById("f-entities").value.trim(),
+        provenance_type: document.getElementById("f-origin").value.trim(),
+        provenance_detail: document.getElementById("f-origin-detail").value.trim(),
+        original_open_source_item: document.getElementById("f-original-item").value.trim(),
         vignette: document.getElementById("f-vignette").value.trim(),
         authoritative_sources: document.getElementById("f-sources").value.trim(),
         question_and_ground_truth: document.getElementById("f-answer").value.trim(),
@@ -43,6 +46,11 @@
     if (!p.case.domain) errs.push("Domain / specialty is required.");
     if (!p.case.category) errs.push("Clinical area is required.");
     if (!p.case.entities_and_ncts) errs.push("Key drugs, entities, or protocol IDs are required.");
+    if (!p.case.provenance_type) errs.push("Case provenance / origin is required.");
+    if (!p.case.provenance_detail) errs.push("Please specify the origin details (private or source dataset).");
+    if (p.case.provenance_type === "secondary_open_source" && p.case.original_open_source_item.length < 15) {
+      errs.push("For secondary reconstructions from an open source dataset, please attach the source dataset and original item.");
+    }
     if (p.case.vignette.length < 40) errs.push("Case vignette is too short.");
     if (p.case.authoritative_sources.length < 15) errs.push("Please provide explicit public sources.");
     if (p.case.question_and_ground_truth.length < 20) errs.push("Please provide both the question and verifiable answer.");
