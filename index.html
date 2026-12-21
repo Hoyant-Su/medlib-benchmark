@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MedLib Open Benchmark</title>
   <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute hard medical and biomedical cases with complete verifiers beyond existing AI paradigms." />
-  <link rel="stylesheet" href="assets/style.css?v=2" />
+  <link rel="stylesheet" href="assets/style.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -15,9 +15,8 @@
         <span class="brand-name">MedLib Open Benchmark</span>
       </div>
       <nav class="nav">
-        <a href="#scope">Scope</a>
+        <a href="#scope">Standards</a>
         <a href="#policy">Authorship</a>
-        <a href="#checker">OOD Check</a>
         <a href="#submit" class="nav-cta">Private Submit</a>
       </nav>
     </div>
@@ -40,7 +39,7 @@
       </div>
       <div class="hero-actions">
         <a href="#submit" class="btn btn-primary">Submit a Case Privately</a>
-        <a href="#checker" class="btn btn-secondary">Check In-Domain Overlap</a>
+        <a href="#policy" class="btn btn-secondary">Authorship Policy</a>
       </div>
     </section>
 
@@ -67,10 +66,10 @@
           </p>
         </div>
         <div class="card">
-          <h3>3. True OOD Diversity</h3>
+          <h3>3. True Global Diversity</h3>
           <p>
-            Fresh scenarios across specialties contributed by independent researchers worldwide, verified against our
-            In-Domain registry and curated through weekly dynamic quality screening.
+            Fresh scenarios across specialties contributed by independent researchers worldwide, audited privately for
+            novelty and curated through weekly dynamic quality screening.
           </p>
         </div>
       </div>
@@ -81,7 +80,7 @@
           <li><strong>Authoritative public grounding:</strong> Every ground truth outcome follows uniquely from explicit public clinical documents, guidelines, protocols, or peer reviewed literature.</li>
           <li><strong>Complete verifier included:</strong> Every submission provides a complete verifier (executable Python code, formal rule checks, or exact deterministic checking logic) that certifies correctness.</li>
           <li><strong>Frontier clinical rigor:</strong> Cases challenge current frontier models on deep clinical deduction, evidence completeness, quantitative bounds, and dynamic protocol compliance.</li>
-          <li><strong>Clean OOD separation:</strong> Submissions introduce unseen drugs, protocols, or clinical scenarios checked against the In-Domain overlap tool below.</li>
+          <li><strong>Original unseen cases:</strong> Submissions introduce original clinical scenarios and protocols; our private review pipeline automatically screens for duplication and dataset overlap.</li>
           <li><strong>Clean de-identified data:</strong> Cases rely exclusively on public literature, open de-identified resources, or synthetic clinical vignettes free of patient privacy data.</li>
         </ul>
       </div>
@@ -127,34 +126,18 @@
         <h3>Weekly Dynamic Screening</h3>
         <p>
           To maintain quality and avoid redundant or trivial entries, <strong>all submitted and provisional cases go through
-          weekly dynamic screening</strong>. Every week, samples that fail source checks, look structurally similar to
-          existing cases, overlap with In-Domain registries, or turn out too easy for baseline models are <strong>pruned</strong>.
+          weekly dynamic screening</strong>. Every week, samples that fail source verification, duplicate existing cases,
+          overlap with internal training splits, or turn out too easy for baseline models are <strong>pruned</strong>.
           Contributors receive updates on screening results, and co-authorship is counted strictly on cases that pass review
           and remain in the final benchmark release.
         </p>
       </div>
     </section>
 
-    <section id="checker" class="section">
-      <h2>In-Domain Overlap Check</h2>
-      <p class="section-intro">
-        Before writing a case, check whether your target drug, rule entity, or ClinicalTrials.gov NCT ID already appears
-        in our In-Domain registry (<span id="registry-stats">loading registry...</span>). All checks run locally in your browser.
-      </p>
-      <div class="checker-box">
-        <div class="checker-input-row">
-          <input type="text" id="quick-check-input" placeholder="Enter drug names, entities, or NCT IDs (comma separated, e.g. amiodarone, NCT04123456)" />
-          <button type="button" id="quick-check-btn" class="btn btn-secondary">Check</button>
-        </div>
-        <div id="quick-check-result" class="check-result" aria-live="polite"></div>
-      </div>
-    </section>
-
     <section id="submit" class="section">
       <h2>Private Case Submission</h2>
       <p class="section-intro">
-        Fill out the form below. Your entry is checked locally against our In-Domain index and routed directly to our
-        isolated private intake vault.
+        Fill out the form below. Your submission is validated locally and routed directly to our isolated private intake vault.
       </p>
 
       <form id="submission-form" class="sub-form" novalidate>
@@ -185,7 +168,7 @@
         </fieldset>
 
         <fieldset>
-          <legend>Case Metadata and OOD Check</legend>
+          <legend>Case Metadata</legend>
           <div class="form-row-2">
             <label>
               Domain / Specialty <span class="req">*</span>
@@ -205,18 +188,16 @@
           </div>
 
           <label>
-            Key Drugs / Entities / NCT IDs <span class="req">*</span>
+            Key Drugs / Entities / Protocol IDs <span class="req">*</span>
             <input type="text" id="f-entities" required placeholder="Comma separated, e.g. osimertinib, NCT05123456" />
-            <span class="field-hint">Checked automatically against our In-Domain exclusion list as you type.</span>
           </label>
-          <div id="form-ood-status" class="check-result"></div>
         </fieldset>
 
         <fieldset>
-          <legend>Case Content and Verifiable Answer</legend>
+          <legend>Case Content and Verifier</legend>
           <label>
             Case Vignette <span class="req">*</span>
-            <textarea id="f-vignette" rows="6" required placeholder="Provide the de-identified clinical or biomedical vignette with raw quantitative measurements, dates, and active or proposed actions. Do not compute derived metrics in advance or insert hint phrases."></textarea>
+            <textarea id="f-vignette" rows="6" required placeholder="Provide the de-identified clinical or biomedical vignette with raw quantitative measurements, dates, and active or proposed actions."></textarea>
           </label>
 
           <label>
@@ -226,12 +207,12 @@
 
           <label>
             Question and Verifiable Answer <span class="req">*</span>
-            <textarea id="f-answer" rows="4" required placeholder="State the exact question and the unambiguous ground truth answer (for example, unsafe actions to retract, mandatory missing tests to order, quantitative limit, or revised conclusion)."></textarea>
+            <textarea id="f-answer" rows="4" required placeholder="State the exact question and the unambiguous ground truth answer."></textarea>
           </label>
 
           <label>
             Complete Verifier (How to Verify a Correct Solution) <span class="req">*</span>
-            <textarea id="f-verifier" rows="6" required placeholder="Provide the complete verifier specifying exactly how to check whether a model truly solved the task (for example, executable Python verification code, formal rule assertions, exact required fields and tolerances, and failure conditions that must be rejected)."></textarea>
+            <textarea id="f-verifier" rows="6" required placeholder="Provide the complete verifier specifying exactly how to check whether a model truly solved the task (for example, executable Python verification code, formal rule checks, exact required fields and tolerances, and failure conditions)."></textarea>
             <span class="field-hint">Required: every accepted submission includes a complete, unambiguous verifier.</span>
           </label>
 
@@ -242,7 +223,7 @@
 
           <label>
             Baseline Model Failure Note (optional)
-            <textarea id="f-failure" rows="2" placeholder="Which LLM did you test this on (e.g., GPT, Claude, Gemini, Qwen-72B), and what logical or factual mistake did it make?"></textarea>
+            <textarea id="f-failure" rows="2" placeholder="Which LLM did you test this on (e.g., GPT, Claude, Gemini, Qwen-72B), and what mistake did it make?"></textarea>
           </label>
         </fieldset>
 

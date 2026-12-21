@@ -121,7 +121,8 @@ h1 {
   margin: 0 0 22px;
   font-size: 16.5px;
   color: var(--muted);
-  max-width: 760px;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .privacy-notice {
@@ -133,6 +134,8 @@ h1 {
   font-size: 14px;
   color: var(--ink);
   margin-bottom: 24px;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .hero-actions {
@@ -192,6 +195,8 @@ h3 {
 .section-intro {
   margin: 0 0 22px;
   color: var(--muted);
+  text-align: justify;
+  hyphens: auto;
 }
 
 .scope-boundary {
@@ -223,6 +228,8 @@ h3 {
   margin: 0;
   font-size: 14px;
   color: var(--muted);
+  text-align: justify;
+  hyphens: auto;
 }
 
 .criteria-box {
@@ -238,6 +245,8 @@ h3 {
   padding-left: 20px;
   color: var(--muted);
   font-size: 14px;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .clean-list li { margin-bottom: 8px; }
@@ -270,6 +279,8 @@ h3 {
   font-size: 13.5px;
   color: var(--muted);
   margin: 8px 0 0;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .badge {
@@ -311,6 +322,8 @@ h3 {
   margin: 6px 0 0;
   font-size: 14px;
   color: var(--muted);
+  text-align: justify;
+  hyphens: auto;
 }
 
 .checker-box {

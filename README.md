@@ -1,6 +1,6 @@
 # MedLib Open Benchmark
 
-Public call portal and local OOD overlap checker for **MedLib Open Benchmark**:
+Public call portal for **MedLib Open Benchmark**:
 https://hoyant-su.github.io/medlib-benchmark/
 
 ## Private Benchmark Vault
