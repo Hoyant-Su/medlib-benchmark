@@ -25,17 +25,17 @@
 
   <main class="container">
     <section class="hero">
-      <p class="eyebrow">Open Call for Contributors · AI4Science · Biomedical Engineering · AI Research</p>
-      <h1>A New Paradigm for Clinical AI: Verifiable, Composable Clinical Systems</h1>
+      <p class="eyebrow">Global Open Call · AI4Science · Biomedical Engineering · AI Research</p>
+      <h1>Defining the Next Paradigm of Clinical AI</h1>
       <p class="lead">
-        Modern medical AI is ready to move beyond probabilistic chat advisors toward verifiable, composable clinical
-        systems backed by formal safety and evidence certificates. We are building an open global benchmark with
-        researchers across AI4Science, biomedical engineering, BioNLP, and AI to define the next generation of
-        clinical intelligence across diagnosis, hard safety protocols, and longitudinal care.
+        Current medical AI benchmarks measure exam memorization and probabilistic chat, leaving a deep gap between
+        benchmark scores and true clinical intelligence. We are bringing together researchers worldwide across
+        AI4Science, biomedical engineering, BioNLP, and AI to build an open, verifiable clinical benchmark that
+        sets the standard for the next generation of medical AI.
       </p>
       <div class="privacy-notice">
         <strong>Private Benchmark Vault:</strong>
-        All submitted cases are routed directly to an isolated private dataset vault to preserve clean evaluation
+        All submitted cases go directly into an isolated private dataset vault to preserve clean evaluation
         integrity across future model generations.
       </div>
       <div class="hero-actions">
@@ -45,32 +45,32 @@
     </section>
 
     <section id="scope" class="section">
-      <h2>Three Orthogonal Axes of Verifiable Clinical AI</h2>
+      <h2>What Makes a Benchmark Case</h2>
       <p class="section-intro">
-        We welcome challenging medical and biomedical cases paired with explicit public documents and a <strong>complete verifier</strong>
-        across all three foundational clinical axes:
+        We invite original, high rigor medical and biomedical cases paired with a <strong>complete verifier</strong>
+        that move clinical AI beyond existing paradigms.
       </p>
 
       <div class="grid-3">
         <div class="card">
-          <h3>1. Diagnosis and Missing Evidence</h3>
+          <h3>1. Hard Real Problems</h3>
           <p>
-            Cases with partial or evolving findings (confirmed, ruled out, or unknown) demanding differential narrowing,
-            red flag exclusion, and exact identification of mandatory missing tests before taking clinical action.
+            Complex clinical and biomedical cases grounded in authoritative public literature, guidelines, drug labels,
+            or clinical protocols where frontier models fail on genuine clinical logic and evidence synthesis.
           </p>
         </div>
         <div class="card">
-          <h3>2. Treatment Protocols and Hard Safety Constraints</h3>
+          <h3>2. Complete Verifiers</h3>
           <p>
-            Multimorbidity eligibility, clinical trial protocols, contraindications, drug interactions, allergy rules,
-            and quantitative renal or hepatic dosing formulas backed by explicit public documents.
+            Every case includes an explicit, deterministic verifier that unambiguously certifies whether any candidate
+            output truly solved the task, replacing vague grading with objective verification.
           </p>
         </div>
         <div class="card">
-          <h3>3. Longitudinal Trajectory and Belief Revision</h3>
+          <h3>3. True OOD Diversity</h3>
           <p>
-            Temporal sequences of observations and interventions where newly arrived evidence overturns an earlier
-            working diagnosis or active order, requiring minimal revision and guideline escalation or adjustment.
+            Fresh scenarios across specialties contributed by independent researchers worldwide, verified against our
+            In-Domain registry and curated through weekly dynamic quality screening.
           </p>
         </div>
       </div>
@@ -78,10 +78,10 @@
       <div class="criteria-box">
         <h3>Submission Standards</h3>
         <ul class="clean-list">
-          <li><strong>Public document grounding:</strong> Every ground truth outcome follows uniquely from explicit public clinical documents (FDA/EMA labels, ClinicalTrials.gov protocols, clinical guidelines, or published literature).</li>
-          <li><strong>Complete verifier included:</strong> Every submission provides a complete verifier (deterministic Python code, formal rule assertions, or exact executable checking logic) that unambiguously certifies whether a candidate solution is correct.</li>
-          <li><strong>Frontier clinical rigor:</strong> Cases test genuine clinical logic, quantitative unit and date math, evidence completeness, and joint constraint composition where current models break down.</li>
-          <li><strong>Clean OOD separation:</strong> Submissions introduce unseen drugs, clinical rules, or trial protocols verified against the In-Domain overlap checker below.</li>
+          <li><strong>Authoritative public grounding:</strong> Every ground truth outcome follows uniquely from explicit public clinical documents, guidelines, protocols, or peer reviewed literature.</li>
+          <li><strong>Complete verifier included:</strong> Every submission provides a complete verifier (executable Python code, formal rule checks, or exact deterministic checking logic) that certifies correctness.</li>
+          <li><strong>Frontier clinical rigor:</strong> Cases challenge current frontier models on deep clinical deduction, evidence completeness, quantitative bounds, and dynamic protocol compliance.</li>
+          <li><strong>Clean OOD separation:</strong> Submissions introduce unseen drugs, protocols, or clinical scenarios checked against the In-Domain overlap tool below.</li>
           <li><strong>Clean de-identified data:</strong> Cases rely exclusively on public literature, open de-identified resources, or synthetic clinical vignettes free of patient privacy data.</li>
         </ul>
       </div>
@@ -91,12 +91,12 @@
         <div class="drawer-body">
           <div class="example-col">
             <span class="badge badge-pass">Target Case Profile</span>
-            <p><strong>Scenario:</strong> A de-identified clinical vignette with raw lab units (creatinine in umol/L, weight in lbs, dated CBC and ECG), 4 active or proposed orders, and an attached Phase II ClinicalTrials.gov protocol plus FDA label text.</p>
-            <p><strong>Verification:</strong> Solving it requires computing CrCl and checking a 14 day lab validity window against exact protocol clauses. Only 1 order violates a hard numeric exclusion, and 1 remaining order requires an unmeasured baseline test, certified by an attached deterministic verifier.</p>
+            <p><strong>Scenario:</strong> A rich de-identified clinical case with raw quantitative measurements, dates, active or proposed clinical actions, and attached authoritative protocol or drug label excerpts.</p>
+            <p><strong>Verification:</strong> Solving the case requires integrating multiple clinical constraints, checking temporal and quantitative bounds, and identifying exact missing prerequisite evidence, certified by an explicit deterministic verifier.</p>
           </div>
           <div class="example-col">
-            <span class="badge badge-reject">Low Priority / Pruned</span>
-            <p><strong>Profile:</strong> Simple exam recall trivia, subjective bedside prompts lacking explicit governing rules, or cases without an executable verifier.</p>
+            <span class="badge badge-reject">Pruned During Screening</span>
+            <p><strong>Profile:</strong> Routine exam recall questions, subjective open-ended prompts lacking objective governing rules, or entries missing a complete verifier.</p>
             <p><strong>Screening:</strong> Weekly quality review retains only high rigor, formally verifiable clinical cases.</p>
           </div>
         </div>
@@ -192,13 +192,14 @@
               <input type="text" id="f-domain" required placeholder="e.g., Oncology, Cardiology, Nephrology, Pharmacogenomics" />
             </label>
             <label>
-              Primary Axis <span class="req">*</span>
+              Clinical Area <span class="req">*</span>
               <select id="f-category" required>
-                <option value="">Select primary axis...</option>
-                <option value="diagnosis_missing_evidence">Axis 1: Diagnosis, Red Flags and Missing Evidence</option>
-                <option value="treatment_safety_protocols">Axis 2: Treatment Protocols, Trials and Hard Safety Constraints</option>
-                <option value="longitudinal_belief_revision">Axis 3: Longitudinal Trajectory and Belief Revision</option>
-                <option value="cross_axis_composition">Multi Axis Composition</option>
+                <option value="">Select clinical area...</option>
+                <option value="diagnosis">Clinical Diagnosis and Evidence Gathering</option>
+                <option value="therapeutics_safety">Therapeutics, Dosing and Safety Protocols</option>
+                <option value="clinical_trials">Clinical Trials and Protocol Eligibility</option>
+                <option value="longitudinal_care">Longitudinal Care and Trajectory Revision</option>
+                <option value="other_verifiable">Other Verifiable Clinical Case</option>
               </select>
             </label>
           </div>
