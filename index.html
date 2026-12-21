@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MedLib Open Benchmark — Frontier Reasoning under Real-World Biomedical Constraints</title>
-  <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute hard, verifiable OOD cases testing frontier logical inference, factual verification, and multi-constraint reasoning under real biomedical constraints." />
+  <title>MedLib Open Benchmark — Beyond Black-Box Reasoning: Verifiable Biomedical Protocols &amp; Fact Auditing</title>
+  <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute hard, source-grounded OOD cases where black-box LLM reasoning fails and machine-checkable verification, factual auditing, and protocol compliance are required." />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -25,13 +25,14 @@
 
   <main class="container">
     <section class="hero">
-      <p class="eyebrow">Open Call for Contributors · AI4Science · Biomedical Engineering · AI Research</p>
-      <h1>Frontier Reasoning under Real-World Biomedical Constraints</h1>
+      <p class="eyebrow">Open Call for Contributors · AI4Science · Biomedical Engineering · Formal Verification &amp; AI</p>
+      <h1>Beyond Black-Box Reasoning: Verifiable Biomedical Protocols &amp; Fact Auditing</h1>
       <p class="lead">
-        Medical exam MCQs are saturated, and single-pipeline LLM data synthesis suffers from structural mode collapse.
-        We are inviting researchers in AI4Science, biomedical engineering, BioNLP, and frontier AI reasoning to contribute
-        hard, text-grounded cases testing <strong>logical inference, factual evidence auditing, and verifiable multi-constraint reasoning</strong>
-        where real biomedical protocols break frontier models.
+        Free-text "reasoning" models score high on medical exams yet remain un-auditable black boxes that fail zero-tolerance
+        real-world constraints, and single-pipeline LLM data synthesis suffers from structural mode collapse.
+        We are moving past probabilistic CoT reasoning toward <strong>machine-checkable verification, factual evidence auditing,
+        and certified constraint compliance</strong>. We invite researchers in AI4Science, biomedical engineering, BioNLP, and AI
+        systems/verification to contribute hard, source-grounded cases where black-box text models break down.
       </p>
       <div class="privacy-notice">
         <strong>Private &amp; Anti-Contamination Guarantee:</strong>
@@ -47,37 +48,39 @@
     <section id="scope" class="section">
       <h2>What We Are Looking For</h2>
       <p class="section-intro">
-        This benchmark treats real biomedical protocols, drug labels, and longitudinal records as a rigorous testbed for
-        <strong>frontier logical deduction, factual evidence auditing, and verifiable constraint reasoning</strong>.
-        You do not need to write formal logic or custom JSON schemas by hand; our review pipeline handles downstream formalization and verification.
+        This benchmark uses real biomedical protocols, drug labels, and longitudinal records to test <strong>machine-checkable
+        logical deduction, factual evidence auditing, and verifiable protocol execution</strong> where probabilistic free-text
+        reasoning falls short. You do not need to write formal logic or custom JSON schemas by hand; our pipeline handles
+        downstream formalization and solver verification.
       </p>
 
       <div class="scope-boundary">
-        <strong>Explicit Focus Notice (Not a Vision/VLM Benchmark):</strong>
-        Our emphasis is strictly on <strong>logical inference, factual verification under partial observability, and multi-constraint reasoning</strong>
-        (contraindications, quantitative arithmetic, temporal validity windows, protocol conflicts, and belief revision).
-        We are <strong>not</strong> looking for VLM visual perception, radiology/histopathology image-reading, or video understanding tasks.
+        <strong>Explicit Scope Boundary:</strong>
+        Our emphasis is strictly on <strong>verifiable logical deduction, factual evidence auditing under partial observability,
+        and machine-checkable constraint compliance</strong> (contraindications, quantitative bounds, temporal validity windows,
+        protocol conflicts, and non-monotonic revision). We are <strong>not</strong> soliciting VLM visual/radiology/video
+        perception tasks, nor subjective free-text chat prompts without explicit rule grounding.
       </div>
 
       <div class="grid-3">
         <div class="card">
-          <h3>1. Logical Constraint &amp; Dosing Inference</h3>
+          <h3>1. Machine-Checkable Safety &amp; Dosing Bounds</h3>
           <p>
-            Cases grounded in FDA/EMA drug labels, clinical guidelines, or pharmacotherapy protocols where models
-            fail multi-constraint reasoning: contraindications, drug-drug interactions, cross-reactive allergies, or quantitative renal/hepatic dosing caps.
+            Cases grounded in FDA/EMA drug labels, clinical guidelines, or pharmacotherapy protocols where black-box models
+            violate hard contraindications, drug-drug interactions, cross-reactive allergies, or quantitative renal/hepatic dosing caps.
           </p>
         </div>
         <div class="card">
-          <h3>2. Factual Verification &amp; Missing Workup</h3>
+          <h3>2. Factual Auditing &amp; Missing-Workup Synthesis</h3>
           <p>
-            Scenarios with incomplete or stale factual records where models jump to unsafe conclusions or over-order irrelevant
+            Scenarios with incomplete or stale factual records where models jump to unsafe actions or over-order irrelevant
             checks instead of deducing the exact mandatory missing evidence required by the protocol.
           </p>
         </div>
         <div class="card">
-          <h3>3. Longitudinal Revision &amp; Multi-Protocol Composition</h3>
+          <h3>3. Non-Monotonic Revision &amp; Protocol Composition</h3>
           <p>
-            Two-stage trajectories where newly returned facts reverse an earlier decision, or joint clinical-trial
+            Two-stage trajectories where newly returned facts invalidate earlier actions, or joint clinical-trial
             eligibility and multi-guideline conflicts requiring strict temporal and cross-clause reconciliation.
           </p>
         </div>
@@ -86,8 +89,8 @@
       <div class="criteria-box">
         <h3>Core Acceptance Criteria</h3>
         <ul class="clean-list">
-          <li><strong>Authoritative public grounding:</strong> Every decision must be uniquely determined by explicit public sources (FDA/EMA labels, ClinicalTrials.gov protocols, clinical guidelines, or peer-reviewed literature) rather than subjective opinion.</li>
-          <li><strong>Logical &amp; factual difficulty (not visual perception):</strong> Cases should expose real failures in multi-step logical deduction, fact checking, unit conversion, temporal-window math, or constraint composition on strong frontier LLMs, without unfair trick wording or vision-only puzzles.</li>
+          <li><strong>Authoritative public grounding:</strong> Every ground-truth outcome must be uniquely determined by explicit public sources (FDA/EMA labels, ClinicalTrials.gov protocols, clinical guidelines, or peer-reviewed literature) rather than subjective opinion.</li>
+          <li><strong>Verifiable failure modes (not vision or trivia):</strong> Cases should expose concrete failures of black-box LLMs on multi-step logical deduction, fact checking, unit conversion, temporal-window math, or constraint composition, without unfair trick wording or vision-only puzzles.</li>
           <li><strong>Strict OOD non-overlap:</strong> Must not duplicate existing In-Domain drugs, modules, or clinical trial NCTs listed in the live overlap checker below.</li>
           <li><strong>Zero real patient PHI:</strong> Use only public literature, open-access de-identified sources, or synthetic vignettes. Never submit restricted hospital records or identifiable patient data.</li>
         </ul>
@@ -202,11 +205,11 @@
               Primary Focus <span class="req">*</span>
               <select id="f-category" required>
                 <option value="">Select primary focus...</option>
-                <option value="safety_dosing">Multi-Constraint Logical Inference &amp; Quantitative Bounds</option>
-                <option value="missing_workup">Factual Auditing &amp; Missing-Evidence Deduction</option>
+                <option value="safety_dosing">Machine-Checkable Safety &amp; Quantitative Dosing Bounds</option>
+                <option value="missing_workup">Factual Evidence Auditing &amp; Missing-Workup Synthesis</option>
                 <option value="trial_eligibility">Protocol Composition &amp; Eligibility Conflicts</option>
-                <option value="longitudinal_revision">Non-Monotonic Belief Revision (t0 -&gt; t1)</option>
-                <option value="other_verifiable">Other Verifiable Biomedical Reasoning</option>
+                <option value="longitudinal_revision">Non-Monotonic Revision under New Facts (t0 -&gt; t1)</option>
+                <option value="other_verifiable">Other Verifiable Biomedical Protocol Case</option>
               </select>
             </label>
           </div>
