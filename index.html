@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MedLib Open Benchmark — Global Call for Verifiable Clinical &amp; Biomedical Cases</title>
-  <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute source-grounded, verifiable OOD clinical and biomedical decision cases." />
+  <title>MedLib Open Benchmark — Frontier Reasoning under Real-World Biomedical Constraints</title>
+  <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute hard, verifiable OOD cases testing frontier logical inference, factual verification, and multi-constraint reasoning under real biomedical constraints." />
   <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -26,11 +26,12 @@
   <main class="container">
     <section class="hero">
       <p class="eyebrow">Open Call for Contributors · AI4Science · Biomedical Engineering · AI Research</p>
-      <h1>Logical Inference, Factual Verification &amp; Rule-Grounded Biomedical Decisions</h1>
+      <h1>Frontier Reasoning under Real-World Biomedical Constraints</h1>
       <p class="lead">
         Medical exam MCQs are saturated, and single-pipeline LLM data synthesis suffers from structural mode collapse.
-        We are inviting researchers in AI4Science, biomedical engineering, BioNLP, and AI reasoning to contribute
-        hard, text-grounded cases focused on <strong>logical inference, factual evidence checking, and verifiable multi-constraint decision-making</strong>.
+        We are inviting researchers in AI4Science, biomedical engineering, BioNLP, and frontier AI reasoning to contribute
+        hard, text-grounded cases testing <strong>logical inference, factual evidence auditing, and verifiable multi-constraint reasoning</strong>
+        where real biomedical protocols break frontier models.
       </p>
       <div class="privacy-notice">
         <strong>Private &amp; Anti-Contamination Guarantee:</strong>
@@ -46,15 +47,15 @@
     <section id="scope" class="section">
       <h2>What We Are Looking For</h2>
       <p class="section-intro">
-        This benchmark targets <strong>logical deduction, factual evidence verification, and rule-grounded decision-making</strong> across
-        biomedical and clinical domains. You do not need to write formal logic or custom JSON schemas by hand; our review pipeline
-        handles downstream formalization and verification.
+        This benchmark treats real biomedical protocols, drug labels, and longitudinal records as a rigorous testbed for
+        <strong>frontier logical deduction, factual evidence auditing, and verifiable constraint reasoning</strong>.
+        You do not need to write formal logic or custom JSON schemas by hand; our review pipeline handles downstream formalization and verification.
       </p>
 
       <div class="scope-boundary">
         <strong>Explicit Focus Notice (Not a Vision/VLM Benchmark):</strong>
-        Our emphasis is strictly on <strong>logical inference, fact checking under partial observability, and multi-constraint decision-making</strong>
-        (contraindications, dosing arithmetic, temporal validity windows, protocol conflicts, and belief revision).
+        Our emphasis is strictly on <strong>logical inference, factual verification under partial observability, and multi-constraint reasoning</strong>
+        (contraindications, quantitative arithmetic, temporal validity windows, protocol conflicts, and belief revision).
         We are <strong>not</strong> looking for VLM visual perception, radiology/histopathology image-reading, or video understanding tasks.
       </div>
 
@@ -201,11 +202,11 @@
               Primary Focus <span class="req">*</span>
               <select id="f-category" required>
                 <option value="">Select primary focus...</option>
-                <option value="safety_dosing">Logical Constraint, Safety &amp; Quantitative Dosing</option>
-                <option value="missing_workup">Factual Verification &amp; Mandatory Missing Workup</option>
-                <option value="trial_eligibility">Clinical Trial Eligibility &amp; Multi-Protocol Composition</option>
-                <option value="longitudinal_revision">Longitudinal Evidence Revision (t0 -&gt; t1)</option>
-                <option value="other_verifiable">Other Verifiable Logical / Factual Decision</option>
+                <option value="safety_dosing">Multi-Constraint Logical Inference &amp; Quantitative Bounds</option>
+                <option value="missing_workup">Factual Auditing &amp; Missing-Evidence Deduction</option>
+                <option value="trial_eligibility">Protocol Composition &amp; Eligibility Conflicts</option>
+                <option value="longitudinal_revision">Non-Monotonic Belief Revision (t0 -&gt; t1)</option>
+                <option value="other_verifiable">Other Verifiable Biomedical Reasoning</option>
               </select>
             </label>
           </div>
@@ -231,8 +232,8 @@
           </label>
 
           <label>
-            Question &amp; Objective Ground-Truth Decision <span class="req">*</span>
-            <textarea id="f-answer" rows="4" required placeholder="State the exact clinical/biomedical question and the unambiguous ground-truth answer (e.g., unsafe actions to retract, mandatory missing workup, dosing adjustment, or updated disposition)."></textarea>
+            Question &amp; Verifiable Ground-Truth Answer <span class="req">*</span>
+            <textarea id="f-answer" rows="4" required placeholder="State the exact question and the unambiguous ground-truth answer (e.g., constraint-violating actions to retract, mandatory missing evidence to request, quantitative bound, or revised conclusion)."></textarea>
           </label>
 
           <label>
