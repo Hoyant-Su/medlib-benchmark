@@ -429,6 +429,155 @@ input:focus, select:focus, textarea:focus {
 
 .origin-note strong { color: #000000; }
 
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.spec-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.spec-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.spec-header h3 {
+  margin: 0;
+}
+
+.spec-intro {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.tree-pre {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12.2px;
+  line-height: 1.55;
+  color: #000000;
+  overflow-x: auto;
+}
+
+.spec-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.spec-list li {
+  margin-bottom: 7px;
+}
+
+.spec-list strong {
+  color: #000000;
+}
+
+.spec-box code, .origin-note code, .zip-inspect code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  background: #eeeeee;
+  color: #000000;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.upload-label {
+  margin-bottom: 8px !important;
+}
+
+.upload-dropzone {
+  position: relative;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 3px;
+  background: #ffffff;
+  padding: 22px 18px;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.upload-dropzone:hover, .upload-dropzone.is-dragover {
+  border-color: #000000;
+  background: var(--surface);
+}
+
+.upload-dropzone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+}
+
+.dropzone-prompt {
+  font-size: 14px;
+  color: #000000;
+  pointer-events: none;
+}
+
+.zip-inspect {
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+
+.zip-file-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.zip-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.zip-tag-ok, .zip-tag-miss {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.8px;
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+.zip-tag-ok {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+}
+
+.zip-tag-miss {
+  background: #ffffff;
+  color: #991b1b;
+  border: 1px solid #991b1b;
+}
+
 .form-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;

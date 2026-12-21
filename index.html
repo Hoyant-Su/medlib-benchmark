@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MedLib Open Benchmark</title>
   <meta name="description" content="Open call for AI4Science, biomedical engineering, and AI researchers to contribute hard medical and biomedical cases with complete verifiers beyond existing AI paradigms." />
-  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <link rel="stylesheet" href="assets/style.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -157,18 +157,19 @@
           </div>
           <div class="form-row-2">
             <label>
-              Email (for weekly screening updates and authorship) <span class="req">*</span>
+              Email <span class="req">*</span>
               <input type="email" id="f-email" required placeholder="name@institution.edu" />
+              <span class="field-hint">Used for weekly screening updates and authorship confirmation.</span>
             </label>
             <label>
-              Homepage / GitHub / ORCID (optional)
-              <input type="text" id="f-profile" placeholder="https://..." />
+              Homepage / GitHub / ORCID <span class="req">*</span>
+              <input type="text" id="f-profile" required placeholder="https://..." />
             </label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend>Case Metadata</legend>
+          <legend>Case Metadata and Provenance</legend>
           <div class="form-row-2">
             <label>
               Domain / Specialty <span class="req">*</span>
@@ -197,65 +198,72 @@
               Case Provenance / Origin <span class="req">*</span>
               <select id="f-origin" required>
                 <option value="">Select case provenance...</option>
-                <option value="private_original">Private / Original Authoring (synthetic or de-identified)</option>
+                <option value="private_original">Private / Original Authoring</option>
                 <option value="public_protocol_literature">Public Clinical Guideline / FDA Label / Literature</option>
                 <option value="secondary_open_source">Secondary Reconstruction from an Open Source Dataset</option>
-                <option value="other_origin">Other Origin (specify on the right)</option>
+                <option value="other_origin">Other Origin</option>
               </select>
             </label>
             <label>
-              Origin Details (Dataset Name + Original Item if Reconstructed) <span class="req">*</span>
-              <input type="text" id="f-origin-detail" required placeholder="e.g. Private original; or Dataset name, URL, and original item ID/text" />
+              Origin Details <span class="req">*</span>
+              <input type="text" id="f-origin-detail" required placeholder="Private original; or source dataset name, URL, and original item ID" />
             </label>
           </div>
           <p class="origin-note">
-            <strong>Provenance Requirement:</strong> Please explicitly specify the origin of every submission (private authoring, public guideline, or secondary reconstruction). If a case is reconstructed from an open source dataset, attach the source dataset name and original item below. Only original cases or substantive reconstructions are accepted; unmodified raw items from open source datasets are excluded during screening.
+            <strong>Provenance Requirement:</strong> Please explicitly declare the origin of every submission, whether private authoring, public clinical literature, or secondary reconstruction. Whenever a case is reconstructed from an open source dataset, include the source dataset name, URL, and unmodified original item inside <code>provenance/original_item.json</code>. Only original cases and substantive reconstructions are accepted; unmodified raw items from open source datasets are excluded during screening.
           </p>
         </fieldset>
 
         <fieldset>
-          <legend>Case Content and Verifier</legend>
-          <label>
-            Case Vignette <span class="req">*</span>
-            <textarea id="f-vignette" rows="6" required placeholder="Provide the de-identified clinical or biomedical vignette with raw quantitative measurements, dates, and active or proposed actions."></textarea>
-          </label>
+          <legend>Case Archive Upload</legend>
 
-          <label>
-            Original Open Source Item (required if Secondary Reconstruction)
-            <textarea id="f-original-item" rows="3" placeholder="If this case is reconstructed from an open source dataset, paste the source dataset URL/name and the original unmodified question here. Leave blank for private or original cases."></textarea>
-          </label>
+          <div class="spec-box">
+            <div class="spec-header">
+              <h3>ZIP Package Specification</h3>
+              <a href="assets/medlib_case_template.zip" download="medlib_case_template.zip" class="btn btn-secondary btn-sm">Download Starter Template (.zip)</a>
+            </div>
+            <p class="spec-intro">
+              Submit every case as a single structured <code>.zip</code> archive containing the clinical vignette, reference output, complete executable verifier, and governing source excerpts. Both single case archives and multi case batch archives (<code>case_01/</code>, <code>case_02/</code>, ...) are supported.
+            </p>
+            <pre class="tree-pre">case_package.zip
+├── metadata.json                # Case ID, domain, provenance type, and authoritative URLs
+├── prompt.md                    # Complete vignette, quantitative data, dates, and task prompt
+├── ground_truth.json            # Canonical target output and deterministic derivation rationale
+├── verifier/
+│   ├── verify.py                # Complete offline deterministic verifier (CLI entry point)
+│   ├── sample_prediction.json   # Passing reference prediction for automated verifier audit
+│   └── requirements.txt         # Pinned Python dependencies (standard library preferred)
+├── sources/                     # Governing public excerpts (guidelines, drug labels, protocols)
+├── provenance/
+│   └── original_item.json       # Required for secondary reconstructions from open source datasets
+└── README.md                    # Exact run command, rationale, and baseline failure notes</pre>
 
-          <label>
-            Public Sources and Relevant Excerpts <span class="req">*</span>
-            <textarea id="f-sources" rows="4" required placeholder="Paste official URLs (FDA/EMA label, ClinicalTrials.gov NCT, guideline DOI or section) and the exact rule clauses that govern the answer."></textarea>
-          </label>
+            <ol class="spec-list">
+              <li><strong>Archive Format and Limits:</strong> Standard <code>.zip</code> archive up to 25 MB using UTF-8 text files and clean relative paths.</li>
+              <li><strong>Complete Self Contained Case:</strong> Place the full vignette, raw quantitative measurements, dates, and task specification in <code>prompt.md</code>, paired with governing public excerpts under <code>sources/</code>.</li>
+              <li><strong>Deterministic Offline Verifier Contract:</strong> <code>verifier/verify.py</code> runs strictly offline with zero external API keys, accepts <code>--prediction &lt;file.json&gt;</code> and <code>--ground-truth ground_truth.json</code>, exits with code <code>0</code>, and prints a JSON verdict <code>{"passed": true/false, "score": 0.0..1.0, "details": "..."}</code> to stdout.</li>
+              <li><strong>Provenance Disclosure:</strong> Declare origin inside <code>metadata.json</code>. For any secondary reconstruction from an open source dataset, include the source dataset name, URL, original unmodified item text, and reconstruction summary inside <code>provenance/original_item.json</code>.</li>
+              <li><strong>Clean Public or Synthetic Data:</strong> Include exclusively public literature, open anonymized resources, or synthetic clinical cases free of patient privacy data.</li>
+            </ol>
+          </div>
 
-          <label>
-            Question and Verifiable Answer <span class="req">*</span>
-            <textarea id="f-answer" rows="4" required placeholder="State the exact question and the unambiguous ground truth answer."></textarea>
+          <label class="upload-label" for="f-zip">
+            Upload Case Package (.zip) <span class="req">*</span>
           </label>
-
-          <label>
-            Complete Verifier (How to Verify a Correct Solution) <span class="req">*</span>
-            <textarea id="f-verifier" rows="6" required placeholder="Provide the complete verifier specifying exactly how to check whether a model truly solved the task (for example, executable Python verification code, formal rule checks, exact required fields and tolerances, and failure conditions)."></textarea>
-            <span class="field-hint">Required: every accepted submission includes a complete, unambiguous verifier.</span>
-          </label>
-
-          <label>
-            Verification Rationale <span class="req">*</span>
-            <textarea id="f-rationale" rows="4" required placeholder="Show the exact arithmetic, unit or date conversions, and rule references proving the answer is uniquely determined."></textarea>
-          </label>
-
-          <label>
-            Baseline Model Failure Note (optional)
-            <textarea id="f-failure" rows="2" placeholder="Which LLM did you test this on (e.g., GPT, Claude, Gemini, Qwen-72B), and what mistake did it make?"></textarea>
-          </label>
+          <div id="zip-dropzone" class="upload-dropzone">
+            <input type="file" id="f-zip" accept=".zip,application/zip" required />
+            <div class="dropzone-prompt">
+              <strong>Choose a <code>.zip</code> archive</strong> or drag and drop it here.
+              <span class="field-hint">Maximum size 25 MB. Archive structure and SHA-256 checksum are verified locally in your browser before submission.</span>
+            </div>
+          </div>
+          <div id="zip-inspect" class="zip-inspect" aria-live="polite"></div>
         </fieldset>
 
         <div class="checkbox-group">
           <label class="checkbox-label">
             <input type="checkbox" id="c-nophi" required />
-            <span>I confirm this submission contains <strong>no real patient privacy data or restricted hospital records</strong>, and relies only on public sources, open de-identified data, or synthetic cases.</span>
+            <span>I confirm this submission relies exclusively on public sources, open anonymized data, or synthetic cases <strong>free of real patient privacy data or restricted hospital records</strong>.</span>
           </label>
           <label class="checkbox-label">
             <input type="checkbox" id="c-private" required />
@@ -264,8 +272,8 @@
         </div>
 
         <div class="submit-actions">
-          <button type="submit" id="submit-btn" class="btn btn-primary">Validate and Submit Privately</button>
-          <button type="button" id="download-json-btn" class="btn btn-secondary">Download Validated JSON</button>
+          <button type="submit" id="submit-btn" class="btn btn-primary">Validate and Submit Archive Privately</button>
+          <button type="button" id="download-json-btn" class="btn btn-secondary">Download Submission Manifest</button>
         </div>
 
         <div id="submit-feedback" class="submit-feedback" aria-live="polite"></div>
@@ -281,6 +289,6 @@
   </footer>
 
   <script src="assets/config.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/app.js?v=5"></script>
 </body>
 </html>
