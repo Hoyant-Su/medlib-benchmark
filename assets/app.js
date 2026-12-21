@@ -108,6 +108,7 @@
         vignette: document.getElementById("f-vignette").value.trim(),
         authoritative_sources: document.getElementById("f-sources").value.trim(),
         question_and_ground_truth: document.getElementById("f-answer").value.trim(),
+        complete_verifier: document.getElementById("f-verifier").value.trim(),
         verification_rationale: document.getElementById("f-rationale").value.trim(),
         frontier_model_failure: document.getElementById("f-failure").value.trim(),
       },
@@ -128,8 +129,9 @@
     if (!p.case.entities_and_ncts) errs.push("Key drugs / entities / NCT IDs are required for OOD verification.");
     if (p.case.vignette.length < 40) errs.push("Case vignette is too short (please include full clinical/biomedical details).");
     if (p.case.authoritative_sources.length < 15) errs.push("Please provide explicit authoritative public source(s).");
-    if (p.case.question_and_ground_truth.length < 20) errs.push("Please provide both the question and unambiguous ground-truth decision.");
-    if (p.case.verification_rationale.length < 20) errs.push("Please provide step-by-step verification rationale.");
+    if (p.case.question_and_ground_truth.length < 20) errs.push("Please provide both the question and unambiguous ground truth answer.");
+    if (p.case.complete_verifier.length < 30) errs.push("A complete verifier specifying how to check correctness is required.");
+    if (p.case.verification_rationale.length < 20) errs.push("Please provide the verification rationale.");
     if (!p.attestations.zero_real_patient_phi) errs.push("You must confirm zero real patient PHI.");
     if (!p.attestations.confidentiality_and_weekly_pruning) errs.push("You must acknowledge confidentiality and weekly quality screening.");
     return errs;
